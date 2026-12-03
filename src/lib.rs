@@ -1,6 +1,6 @@
 //! SigmaOS-apt-listbugs — Debian bug-list parser & filter.
 //!
-//! Inspired by Debian's `apt-listbugs`: parses the `debian-bugs` style bug
+//! SigmaOS-native component's `apt-listbugs`: parses the `debian-bugs` style bug
 //! reports apt shows before installing — entries tagged with severity
 //! (`critical`, `important`, `normal`, `minor`, `wishlist`) and optional
 //! tags — into structured records for display and severity filtering.
