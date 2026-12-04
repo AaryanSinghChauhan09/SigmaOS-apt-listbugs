@@ -22,18 +22,18 @@ pub type ComponentResult<T> = Result<T, ComponentError>;
 /// Bug severity, ordered most→least severe.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Severity {
-    /// Blocks the release / data loss.
-    Critical,
-    /// Serious problem.
-    Important,
-    /// Ordinary bug.
-    Normal,
-    /// Minor issue.
-    Minor,
-    /// Nice-to-have.
-    Wishlist,
     /// Unspecified — sorts lowest.
     Unknown,
+    /// Nice-to-have.
+    Wishlist,
+    /// Minor issue.
+    Minor,
+    /// Ordinary bug.
+    Normal,
+    /// Serious problem.
+    Important,
+    /// Blocks the release / data loss.
+    Critical,
 }
 
 impl Severity {
@@ -88,7 +88,9 @@ impl BugList {
         for raw in input.lines() {
             let line = raw.trim_end();
             if line.trim().is_empty() {
-                if let Some(b) = cur.take() { list.bugs.push(b); }
+                if let Some(b) = cur.take() {
+                    list.bugs.push(b);
+                }
                 continue;
             }
             if let Some((k, v)) = line.split_once(':') {
@@ -96,24 +98,40 @@ impl BugList {
                 let v = v.trim();
                 match k.as_str() {
                     "bug" => {
-                        if let Some(b) = cur.take() { list.bugs.push(b); }
-                        let num = v.trim_start_matches('#').split_whitespace().next()
+                        if let Some(b) = cur.take() {
+                            list.bugs.push(b);
+                        }
+                        let num = v
+                            .trim_start_matches('#')
+                            .split_whitespace()
+                            .next()
                             .and_then(|s| s.parse().ok());
                         cur = Some(Bug {
-                            number: num, severity: Severity::Unknown,
-                            package: String::new(), summary: String::new(), tags: Vec::new(),
+                            number: num,
+                            severity: Severity::Unknown,
+                            package: String::new(),
+                            summary: String::new(),
+                            tags: Vec::new(),
                         });
                         saw_any = true;
                     }
                     "severity" => {
-                        if let Some(b) = cur.as_mut() { b.severity = Severity::parse(v); }
+                        if let Some(b) = cur.as_mut() {
+                            b.severity = Severity::parse(v);
+                        }
                     }
                     "package" => {
-                        if let Some(b) = cur.as_mut() { b.package = v.to_string(); }
+                        if let Some(b) = cur.as_mut() {
+                            b.package = v.to_string();
+                        }
                     }
                     "tags" => {
                         if let Some(b) = cur.as_mut() {
-                            b.tags = v.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect();
+                            b.tags = v
+                                .split(',')
+                                .map(|t| t.trim().to_string())
+                                .filter(|t| !t.is_empty())
+                                .collect();
                         }
                     }
                     _ => {}
@@ -125,7 +143,9 @@ impl BugList {
                 }
             }
         }
-        if let Some(b) = cur.take() { list.bugs.push(b); }
+        if let Some(b) = cur.take() {
+            list.bugs.push(b);
+        }
         if list.bugs.is_empty() && saw_any {
             return Err(ComponentError::NoEntries);
         }
@@ -144,7 +164,7 @@ impl BugList {
 
     /// Whether any bug is critical/important.
     pub fn has_serious(&self) -> bool {
-        self.bugs.iter().any(|b| b.severity <= Severity::Important)
+        self.bugs.iter().any(|b| b.severity >= Severity::Important)
     }
 
     /// Number of bugs.
