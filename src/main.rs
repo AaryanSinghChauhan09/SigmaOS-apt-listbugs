@@ -15,14 +15,20 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: apt-listbugs [--min wishlist|minor|normal|important|critical] [--file PATH|-]\n\
+const USAGE: &str =
+    "usage: apt-listbugs [--min wishlist|minor|normal|important|critical] [--file PATH|-]\n\
          \n\
          Reads a bug list (stdin by default) and prints each bug whose\n\
-         severity meets the threshold."
-    );
+         severity meets the threshold.";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn severity_name(s: Severity) -> &'static str {
@@ -39,7 +45,7 @@ fn severity_name(s: Severity) -> &'static str {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let mut min = Severity::Normal;
     let mut file: Option<String> = None;
