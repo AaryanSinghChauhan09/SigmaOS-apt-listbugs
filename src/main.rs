@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 //! SigmaOS-apt-listbugs — report bugs at or above a severity.
 //!
 //! `apt-listbugs [--min LEVEL] [--file PATH|-]` parses a bug-list
