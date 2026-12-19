@@ -1,6 +1,6 @@
 ---
 name: sigmaos-apt-listbugs-maintenance
-description: Maintain SigmaOS-apt-listbugs (system): debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
+description: "Maintain SigmaOS-apt-listbugs (system): debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters."
 ---
 
 # SigmaOS-apt-listbugs Maintenance & Parity Skill
