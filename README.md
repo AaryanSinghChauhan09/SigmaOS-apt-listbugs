@@ -1,6 +1,6 @@
 # SigmaOS-apt-listbugs
 
-No GitHub description is set; component scope remains unclassified.
+debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
 
 - **Category:** Package Management
 - **Engine:** package_manager
