@@ -4,7 +4,7 @@ debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has
 
 ## Overview
 
-`SigmaOS-apt-listbugs` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-apt-listbugs` — debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
