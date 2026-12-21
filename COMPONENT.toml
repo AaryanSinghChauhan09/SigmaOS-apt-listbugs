@@ -7,7 +7,7 @@ description = "debian-bugs/apt-listbugs parser: severity-tagged bug entries, tag
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["apt-listbugs", "sigmaos-apt-listbugs"]
 depends_on = []
 
 [maturity]
