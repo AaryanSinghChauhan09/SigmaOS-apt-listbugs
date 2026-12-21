@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-apt-listbugs
 - **Description:** debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
-- **Implementation:** Rust crate — 2 source file(s), ~455 LOC
+- **Implementation:** Rust — 3 source file(s), ~522 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status fields (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
