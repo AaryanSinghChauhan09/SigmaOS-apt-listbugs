@@ -4,7 +4,7 @@ debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `apt-listbugs`, `sigmaos-apt-listbugs`
 - **Maturity:** Implemented
 - **Language:** rust
 
