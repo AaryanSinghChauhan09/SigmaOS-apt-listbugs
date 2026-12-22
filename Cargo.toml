@@ -2,7 +2,7 @@
 name = "apt-listbugs"
 version = "0.1.0"
 edition = "2021"
-description = "SigmaOS SigmaOS-apt-listbugs component - SigmaOS-native component"
+description = "debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters."
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-apt-listbugs"
 
