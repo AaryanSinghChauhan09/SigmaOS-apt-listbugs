@@ -269,6 +269,52 @@ pub fn render_display(list: &BugList, policy: &DisplayPolicy) -> String {
     out
 }
 
+/// Render filtered bugs as compact JSON.
+pub fn render_json(list: &BugList, policy: &DisplayPolicy) -> String {
+    let esc = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
+    let items: Vec<String> = policy
+        .filter(list)
+        .into_iter()
+        .map(|b| {
+            let num = b
+                .number
+                .map(|n| n.to_string())
+                .unwrap_or_else(|| "null".into());
+            let tags = b
+                .tags
+                .iter()
+                .map(|t| format!("\"{}\"", esc(t)))
+                .collect::<Vec<_>>()
+                .join(",");
+            format!(
+                "{{\"number\":{},\"severity\":\"{}\",\"package\":\"{}\",\"summary\":\"{}\",\"tags\":[{}]}}",
+                num,
+                severity_label(b.severity),
+                esc(&b.package),
+                esc(&b.summary),
+                tags
+            )
+        })
+        .collect();
+    format!(
+        "{{\"count\":{},\"has_serious\":{},\"bugs\":[{}]}}",
+        items.len(),
+        list.has_serious(),
+        items.join(",")
+    )
+}
+
+fn severity_label(s: Severity) -> &'static str {
+    match s {
+        Severity::Critical => "critical",
+        Severity::Important => "important",
+        Severity::Normal => "normal",
+        Severity::Minor => "minor",
+        Severity::Wishlist => "wishlist",
+        Severity::Unknown => "unknown",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
