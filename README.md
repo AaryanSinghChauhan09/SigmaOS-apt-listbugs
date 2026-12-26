@@ -2,17 +2,17 @@
 
 - **Description:** debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
 - **Language:** rust · **Maturity:** Implemented
-- **Implementation:** Rust crate — 2 source file(s), ~455 non-empty LOC
+- **Implementation:** Rust crate — 2 source file(s), ~677 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `apt-listbugs`, `sigmaos-apt-listbugs`
 
 ## CLI
 
 ```
-usage: apt-listbugs [--min wishlist|minor|normal|important|critical] [--file PATH|-]
+usage: apt-listbugs [--min|-s LEVEL] [--tag|-T TAG] [--file PATH|-] [--stats|-S] [--pin-priority|-P N] [-y|--yes] [-n|--force-no] [-q|--quiet] [-D|--show-downgrade] [--json] [--dry-run] [--version] [apt|list]
 
-Reads a bug list (stdin by default) and prints each bug whose
-severity meets the threshold.
+Reads a bug list (or APT Pre-Install-Pkgs hook in `apt` mode) and prints each bug whose
+severity meets the threshold (wishlist|minor|normal|important|critical; default: normal).
 ```
 
 ## Next milestone
