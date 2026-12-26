@@ -269,6 +269,61 @@ pub fn render_display(list: &BugList, policy: &DisplayPolicy) -> String {
     out
 }
 
+/// Parsed package action from APT `Pre-Install-Pkgs` (`VERSION 2` or `VERSION 3`) stdin.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AptHookPkg {
+    /// Package name.
+    pub name: String,
+    /// Currently installed version (`-` if not installed).
+    pub old_version: String,
+    /// Target version (`-` if removing).
+    pub new_version: String,
+    /// Path to `.deb` file or `**REMOVE**`/`**CONFIGURE**`.
+    pub action_or_deb: String,
+}
+
+impl AptHookPkg {
+    /// Returns `true` when this entry is a downgrade (`old != "-"` and `new != "-"` and `old > new`).
+    pub fn is_downgrade(&self) -> bool {
+        self.old_version != "-" && self.new_version != "-" && self.old_version > self.new_version
+    }
+}
+
+/// Parse APT `Pre-Install-Pkgs` (`VERSION 2`/`VERSION 3`) stdin lines after the blank separator.
+pub fn parse_apt_hook_input(input: &str) -> Vec<AptHookPkg> {
+    let mut pkgs = Vec::new();
+    let mut past_header = false;
+    for raw in input.lines() {
+        let line = raw.trim();
+        if !past_header {
+            if line.is_empty() {
+                past_header = true;
+            }
+            continue;
+        }
+        if line.is_empty() {
+            continue;
+        }
+        let parts: Vec<&str> = line.split_whitespace().collect();
+        if parts.len() >= 4 {
+            pkgs.push(AptHookPkg {
+                name: parts[0].to_string(),
+                old_version: parts[1].to_string(),
+                new_version: parts[3].to_string(),
+                action_or_deb: parts.last().copied().unwrap_or("").to_string(),
+            });
+        } else if parts.len() == 3 {
+            pkgs.push(AptHookPkg {
+                name: parts[0].to_string(),
+                old_version: parts[1].to_string(),
+                new_version: parts[2].to_string(),
+                action_or_deb: parts[2].to_string(),
+            });
+        }
+    }
+    pkgs
+}
+
 /// Render filtered bugs as compact JSON.
 pub fn render_json(list: &BugList, policy: &DisplayPolicy) -> String {
     let esc = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");

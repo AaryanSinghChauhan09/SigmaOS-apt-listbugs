@@ -57,3 +57,43 @@ fn cli_json_dry_run_and_version_aaa() {
     assert!(dry.status.success());
     assert!(String::from_utf8_lossy(&dry.stdout).contains("\"dry_run\":true"));
 }
+
+#[test]
+fn apt_hook_mode_parses_v3_and_respects_force_no_aaa() {
+    // Arrange
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let hook_in = std::env::temp_dir().join(format!("sigmaos-listbugs-hook-{nanos}.txt"));
+    fs::write(
+        &hook_in,
+        "VERSION 3\nAPT::Architecture=amd64\n\nopenssl 3.0.12 = 3.0.11 /var/cache/apt/openssl.deb\n",
+    )
+    .unwrap();
+    let bin = env!("CARGO_BIN_EXE_apt-listbugs");
+
+    // Act
+    let ok = Command::new(bin)
+        .args([
+            "apt",
+            "--show-downgrade",
+            "--json",
+            "--file",
+            hook_in.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    let abort = Command::new(bin)
+        .args(["apt", "--force-no", "--file", hook_in.to_str().unwrap()])
+        .output()
+        .unwrap();
+    fs::remove_file(&hook_in).unwrap();
+
+    // Assert
+    assert!(ok.status.success());
+    let out = String::from_utf8_lossy(&ok.stdout);
+    assert!(out.contains("\"mode\":\"apt-hook\""));
+    assert!(out.contains("\"downgrades\":1"));
+    assert_eq!(abort.status.code(), Some(10));
+}
