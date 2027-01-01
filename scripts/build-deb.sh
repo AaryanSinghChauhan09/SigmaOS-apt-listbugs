@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
- debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
+ SigmaOS component: debian-bugs/apt-listbugs parser: severity-tagged bug entries, tags, at_least/has_serious filters.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
