@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [apt-listbugs_Wiki](apt-listbugs_Wiki.md) — SigmaOS-apt-listbugs Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-apt-listbugs — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-apt-listbugs — Regression Matrix
 - [SIGMAOS-APT-LISTBUGS_Wiki](SIGMAOS-APT-LISTBUGS_Wiki.md) — SigmaOS-SigmaOS-apt-listbugs Component Wiki
 
